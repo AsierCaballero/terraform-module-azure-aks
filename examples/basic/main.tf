@@ -34,7 +34,7 @@ resource "azurerm_subnet" "aks" {
 }
 
 module "aks" {
-  source = "github.com/asier-caballero/terraform-module-azure-aks?ref=v1.0.0"
+  source = "../../"
 
   cluster_name        = "aks-myapp-dev"
   location            = azurerm_resource_group.example.location

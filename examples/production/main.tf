@@ -51,8 +51,7 @@ data "azurerm_container_registry" "main" {
 
 # ── Módulo AKS ────────────────────────────────────────────────────
 module "aks" {
-  source = "github.com/asier-caballero/terraform-module-azure-aks?ref=v1.0.0"
-  # Fuente local durante desarrollo: source = "../../"
+  source = "../../"
 
   # Identificación
   cluster_name        = "aks-${var.project}-prod"

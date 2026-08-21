@@ -1,10 +1,19 @@
 # Terraform Module: Azure Kubernetes Service (AKS)
 
+[![CI](https://img.shields.io/github/actions/workflow/status/AsierCaballero/terraform-module-azure-aks/ci.yml?label=CI&logo=github)](https://github.com/AsierCaballero/terraform-module-azure-aks/actions)
 [![Terraform](https://img.shields.io/badge/terraform-%3E%3D1.5.0-844EBA?logo=terraform)](https://github.com/hashicorp/terraform)
 [![Azurerm](https://img.shields.io/badge/azurerm-%3E%3D3.85%20%3C4.0.0-0078D4?logo=azure)](https://registry.terraform.io/providers/hashicorp/azurerm/latest)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Production-ready Terraform module for deploying Azure Kubernetes Service (AKS) clusters. Supports everything from single-node development clusters to private, multi-AZ enterprise architectures with specialized node pools, Defender, OIDC, and Workload Identity.
+
+## Who this is for
+
+Organizations landing **AKS on Azure** with CAF-minded defaults: private clusters, Workload Identity, Defender, Azure Policy, diagnostics. Aligns with how I deliver enterprise Azure platforms (landing zones, reusable modules, DR).
+
+**Limitations:** bring your own VNet/subnet and identity model; examples are reference configs, not a full CAF enterprise-scale landing zone.
+
+**Engagements:** [Calendly](https://calendly.com/asier-caballero) · [Profile](https://github.com/AsierCaballero)
 
 ---
 
@@ -30,7 +39,7 @@ Production-ready Terraform module for deploying Azure Kubernetes Service (AKS) c
 
 ```hcl
 module "aks" {
-  source = "github.com/asier-caballero/terraform-module-azure-aks?ref=v1.0.0"
+  source = "github.com/AsierCaballero/terraform-module-azure-aks?ref=v1.0.0"
 
   cluster_name        = "aks-myapp-prod"
   location            = "westeurope"
