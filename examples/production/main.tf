@@ -61,18 +61,18 @@ module "aks" {
 
   # Kubernetes
   kubernetes_version        = "1.29"
-  sku_tier                  = "Standard"   # SLA 99.9% del API server
-  automatic_channel_upgrade = "patch"      # Aplica automáticamente patches de seguridad
+  sku_tier                  = "Standard" # SLA 99.9% del API server
+  automatic_channel_upgrade = "patch"    # Aplica automáticamente patches de seguridad
 
   # Red — Azure CNI con subnet dedicada para pods
   vnet_subnet_id = data.azurerm_subnet.aks_nodes.id
   pod_subnet_id  = data.azurerm_subnet.aks_pods.id
   network_plugin = "azure"
   network_policy = "azure"
-  outbound_type  = "userDefinedRouting"   # Salida via UDR/Firewall
+  outbound_type  = "userDefinedRouting" # Salida via UDR/Firewall
 
   # System node pool — solo cargas críticas de K8s
-  system_node_pool_vm_size  = "Standard_D4s_v3"
+  system_node_pool_vm_size   = "Standard_D4s_v3"
   system_node_pool_autoscale = true
   system_node_pool_min_count = 3
   system_node_pool_max_count = 5
@@ -81,19 +81,19 @@ module "aks" {
   additional_node_pools = {
     # Pool para aplicaciones generales
     "general" = {
-      vm_size    = "Standard_D4s_v3"
-      autoscale  = true
-      min_count  = 3
-      max_count  = 20
+      vm_size     = "Standard_D4s_v3"
+      autoscale   = true
+      min_count   = 3
+      max_count   = 20
       node_taints = []
       node_labels = { "workload" = "general" }
     }
     # Pool para cargas de trabajo intensivas en memoria
     "memory" = {
-      vm_size    = "Standard_E8s_v3"
-      autoscale  = true
-      min_count  = 1
-      max_count  = 5
+      vm_size     = "Standard_E8s_v3"
+      autoscale   = true
+      min_count   = 1
+      max_count   = 5
       node_taints = ["workload=memory:NoSchedule"]
       node_labels = { "workload" = "memory-intensive" }
     }
@@ -104,7 +104,7 @@ module "aks" {
       min_count      = 0
       max_count      = 10
       priority       = "Spot"
-      spot_max_price = -1   # Pagar precio de mercado máximo
+      spot_max_price = -1 # Pagar precio de mercado máximo
       node_taints    = ["kubernetes.azure.com/scalesetpriority=spot:NoSchedule"]
       node_labels    = { "workload" = "spot" }
     }
@@ -135,18 +135,18 @@ module "aks" {
   maintenance_window_hours = [2, 3, 4]
 
   tags = {
-    environment  = "prod"
-    project      = var.project
-    managed_by   = "terraform"
-    cost_center  = var.cost_center
+    environment = "prod"
+    project     = var.project
+    managed_by  = "terraform"
+    cost_center = var.cost_center
   }
 }
 
 # ── Outputs ───────────────────────────────────────────────────────
-output "cluster_name"     { value = module.aks.cluster_name }
-output "cluster_fqdn"     { value = module.aks.cluster_fqdn }
-output "oidc_issuer_url"  { value = module.aks.oidc_issuer_url }
-output "node_rg"          { value = module.aks.node_resource_group }
+output "cluster_name" { value = module.aks.cluster_name }
+output "cluster_fqdn" { value = module.aks.cluster_fqdn }
+output "oidc_issuer_url" { value = module.aks.oidc_issuer_url }
+output "node_rg" { value = module.aks.node_resource_group }
 
 # Guardar kubeconfig en local (solo para gestión manual - no para CI/CD)
 resource "local_sensitive_file" "kubeconfig" {
@@ -156,12 +156,12 @@ resource "local_sensitive_file" "kubeconfig" {
 }
 
 # ── Variables ─────────────────────────────────────────────────────
-variable "resource_group_name"      { type = string }
+variable "resource_group_name" { type = string }
 variable "network_resource_group_name" { type = string }
-variable "vnet_name"                { type = string }
-variable "acr_name"                 { type = string }
-variable "project"                  { type = string }
-variable "cost_center"              { type = string }
+variable "vnet_name" { type = string }
+variable "acr_name" { type = string }
+variable "project" { type = string }
+variable "cost_center" { type = string }
 variable "aks_admin_group_object_id" { type = string }
 variable "save_kubeconfig" {
   type    = bool

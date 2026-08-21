@@ -43,10 +43,10 @@ module "aks" {
   vnet_subnet_id      = azurerm_subnet.aks.id
 
   # Dev: una sola zona, sin HA, sin Defender
-  sku_tier                  = "Free"
-  availability_zones        = ["1"]
-  system_node_pool_vm_size  = "Standard_B2s"
-  system_node_pool_autoscale = false
+  sku_tier                    = "Free"
+  availability_zones          = ["1"]
+  system_node_pool_vm_size    = "Standard_B2s"
+  system_node_pool_autoscale  = false
   system_node_pool_node_count = 1
 
   # Dev: no queremos cluster privado (facilita el acceso)
@@ -54,9 +54,9 @@ module "aks" {
   local_account_disabled  = false
 
   # Seguridad mínima para dev
-  defender_enabled       = false
-  azure_policy_enabled   = false
-  log_retention_days     = 7
+  defender_enabled     = false
+  azure_policy_enabled = false
+  log_retention_days   = 7
 
   tags = {
     environment = "dev"
@@ -64,5 +64,11 @@ module "aks" {
   }
 }
 
-output "cluster_name" { value = module.aks.cluster_name }
-output "kube_config"  { value = module.aks.kube_config; sensitive = true }
+output "cluster_name" {
+  value = module.aks.cluster_name
+}
+
+output "kube_config" {
+  value     = module.aks.kube_config
+  sensitive = true
+}

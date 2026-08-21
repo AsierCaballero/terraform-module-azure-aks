@@ -99,14 +99,14 @@ output "log_analytics_workspace_id" {
 # ── Key Vault Secrets Provider ─────────────────────────────────────
 output "key_vault_secrets_provider_client_id" {
   description = "Client ID del addon Secret Store CSI (para dar acceso a Key Vaults)"
-  value       = var.key_vault_secrets_provider_enabled ? (
+  value = var.key_vault_secrets_provider_enabled ? (
     azurerm_kubernetes_cluster.main.key_vault_secrets_provider[0].secret_identity[0].client_id
   ) : null
 }
 
 output "key_vault_secrets_provider_object_id" {
   description = "Object ID del addon Secret Store CSI"
-  value       = var.key_vault_secrets_provider_enabled ? (
+  value = var.key_vault_secrets_provider_enabled ? (
     azurerm_kubernetes_cluster.main.key_vault_secrets_provider[0].secret_identity[0].object_id
   ) : null
 }

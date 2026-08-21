@@ -78,13 +78,13 @@ resource "azurerm_kubernetes_cluster" "main" {
 
   # ── Red ───────────────────────────────────────────────────────────
   network_profile {
-    network_plugin      = var.network_plugin
-    network_policy      = var.network_policy
-    load_balancer_sku   = "standard"
-    outbound_type       = var.outbound_type
-    service_cidr        = var.service_cidr
-    dns_service_ip      = var.dns_service_ip
-    pod_cidr            = var.network_plugin == "kubenet" ? var.pod_cidr : null
+    network_plugin    = var.network_plugin
+    network_policy    = var.network_policy
+    load_balancer_sku = "standard"
+    outbound_type     = var.outbound_type
+    service_cidr      = var.service_cidr
+    dns_service_ip    = var.dns_service_ip
+    pod_cidr          = var.network_plugin == "kubenet" ? var.pod_cidr : null
 
     dynamic "load_balancer_profile" {
       for_each = var.outbound_type == "loadBalancer" ? [1] : []
